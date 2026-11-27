@@ -4,7 +4,7 @@ permalink: task-accelerate-data-access.html
 keywords: flexcache, flexcache volumes, create a flexcache volume, provision flexcache, create flexcache volume 
 summary: 'Un volume FlexCache est un volume de stockage qui met en cache les données de lecture NFS à partir d"un volume d"origine ou source.  Les lectures ultérieures des données mises en cache entraînent un accès plus rapide à ces données.' 
 ---
-= Accélérez l'accès aux données avec les volumes FlexCache sur un système Cloud Volumes ONTAP
+= Accélérez l’accès aux données avec des volumes FlexCache dans Cloud Volumes ONTAP
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 

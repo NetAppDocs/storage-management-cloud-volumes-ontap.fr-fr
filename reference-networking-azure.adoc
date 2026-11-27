@@ -4,7 +4,7 @@ permalink: reference-networking-azure.html
 keywords: networking, network, requirements, connection, connections, vnet, security group, security groups, subnet, vpn, internet, proxy, HTTP, private, proxy server, routing, firewall, autosupport, connection, jump host, outbound, ports, blob, service endpoint 
 summary: Configurez votre réseau Azure afin que les systèmes Cloud Volumes ONTAP puissent fonctionner correctement. 
 ---
-= Configurer la mise en réseau Azure pour Cloud Volumes ONTAP
+= Exigences réseau Azure pour Cloud Volumes ONTAP
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 

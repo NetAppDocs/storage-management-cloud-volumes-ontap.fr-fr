@@ -4,7 +4,7 @@ permalink: task-tiering.html
 keywords: tier, tiering, cold data, hot data, storage tiering, data tiering, fabricpool, fabric pool, s3 endpoint, endpoint, connection, performance tier, capacity tier, object store, blob tiering, container, inactive, tiering requirements, remove S3 bucket, delete S3 CVO bucket, tenant, multi-tenant tiering 
 summary: 'Vous pouvez réduire les coûts de stockage pour Cloud Volumes ONTAP en combinant un niveau de performance SSD ou HDD pour les données chaudes avec un niveau de capacité de stockage d"objets pour les données inactives.  La hiérarchisation des données est alimentée par la technologie FabricPool .' 
 ---
-= Transférez les données Cloud Volumes ONTAP inactives vers un stockage d'objets à faible coût
+= Hiérarchisez les données inactives de Cloud Volumes ONTAP vers un stockage objet à faible coût
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 

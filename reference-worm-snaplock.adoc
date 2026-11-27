@@ -4,7 +4,7 @@ permalink: reference-worm-snaplock.html
 keywords: WORM, SnapLock, Snapshot copies, 
 summary: 'Vous pouvez créer des copies Snapshot inviolables de fichiers WORM (écriture unique, lecture multiple) sur un système Cloud Volumes ONTAP et conserver les snapshots sous une forme non modifiée pendant une période de conservation spécifique.' 
 ---
-= Créer des copies instantanées inviolables des fichiers WORM sur Cloud Volumes ONTAP
+= Créez des copies Snapshot inviolables des fichiers WORM sur Cloud Volumes ONTAP
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 

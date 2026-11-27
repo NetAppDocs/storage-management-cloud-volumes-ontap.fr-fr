@@ -4,7 +4,7 @@ permalink: task-gcp-dm-im-conv.html
 keywords: manual conversion tool, gcp dm im conversion, gcp deployment manager to infrastructure manager, gcp dm to im conversion 
 summary: 'Mettez à niveau les systèmes Cloud Volumes ONTAP existants dans Google Cloud vers la version 9.16.1 ou ultérieure, puis exécutez l"outil de conversion pour passer de Deployment Manager à Infrastructure Manager.' 
 ---
-= Convertissez les déploiements Cloud Volumes ONTAP existants vers Infrastructure Manager
+= Convertir les déploiements Cloud Volumes ONTAP vers Infrastructure Manager
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 

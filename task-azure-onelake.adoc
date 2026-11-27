@@ -4,7 +4,7 @@ permalink: task-azure-onelake.html
 keywords: Azure, AI, integration, OneLake, analytics, ONTAP S3, Microsoft Fabric, OneLake shortcut, Azure AI Search, On-Premises Data Gateway, OPDG 
 summary: 'Configurez Cloud Volumes ONTAP avec l"accès multiprotocole ONTAP S3 pour permettre aux services Azure AI de lire les données stockées dans vos systèmes Cloud Volumes ONTAP via Microsoft OneLake.' 
 ---
-= Intégrez les systèmes Cloud Volumes ONTAP avec Microsoft OneLake pour l’IA et l’analytique
+= Intégrez Cloud Volumes ONTAP à Microsoft OneLake pour l’IA et l’analytique
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 

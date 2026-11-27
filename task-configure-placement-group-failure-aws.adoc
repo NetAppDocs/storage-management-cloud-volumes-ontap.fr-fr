@@ -4,12 +4,12 @@ permalink: task-configure-placement-group-failure-aws.html
 keywords: placement group, failure, HA single zone, app.conf, rollback, AWS 
 summary: Cloud Volumes ONTAP utilise un lien privé Azure pour les connexions à ses comptes de stockage associés.  Si nécessaire, vous pouvez désactiver Azure Private Links et utiliser des points de terminaison de service à la place. 
 ---
-= Configurer la création de groupes de placement pour les paires Cloud Volumes ONTAP HA dans les zones de disponibilité uniques AWS
+= Configurer les paires HA Cloud Volumes ONTAP pour la création de groupes de placement dans AWS
 :allow-uri-read: 
 
 
 [role="lead"]
-Les déploiements haute disponibilité (HA) Cloud Volumes ONTAP dans la zone de disponibilité unique (AZ) AWS peuvent échouer et revenir en arrière si la création du groupe de placement échoue.  La création du groupe de placement échoue également et le déploiement est annulé si le nœud Cloud Volumes ONTAP et l'instance du médiateur ne sont pas disponibles.  Pour éviter cela, vous pouvez modifier la configuration pour permettre au déploiement de se terminer même si la création du groupe de placement échoue.
+Les déploiements Cloud Volumes ONTAP haute disponibilité (HA) dans une seule zone de disponibilité (AZ) AWS peuvent échouer et être annulés si la création du groupe de placement échoue. La création du groupe de placement échoue également et le déploiement est annulé si le nœud Cloud Volumes ONTAP et l'instance médiatrice ne sont pas disponibles. Pour éviter ce problème, vous pouvez modifier la configuration afin de permettre au déploiement de se terminer même si la création du groupe de placement échoue.
 
 En contournant le processus de restauration, le processus de déploiement de Cloud Volumes ONTAP se termine avec succès et vous avertit que la création du groupe de placement est incomplète.
 

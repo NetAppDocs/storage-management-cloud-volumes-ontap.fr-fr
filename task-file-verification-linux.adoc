@@ -4,7 +4,7 @@ permalink: task-file-verification-linux.html
 keywords: Azure, image, VHD, file signature verification, encryption, sha256, ONTAP, Cloud Volumes, CLI, Linux 
 summary: 'Vérifier la signature d"un fichier VHD exporté via l"outil de fichier de résumé d"image Cloud Volumes ONTAP sous Linux' 
 ---
-= Vérifier la signature de l'image de la place de marché Azure pour Cloud Volumes ONTAP sur Linux
+= Vérifiez la signature de l'image Azure pour Cloud Volumes ONTAP sur Linux
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 

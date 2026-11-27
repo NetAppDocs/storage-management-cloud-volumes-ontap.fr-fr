@@ -289,6 +289,8 @@ sidebar:
         url: "/task-manage-node-licenses.html"
       - title: Convertir les licences basées sur les nœuds
         url: "/task-convert-node-capacity.html"
+      - title: Convertir les abonnements NIS en abonnements autonomes dans AWS
+        url: "/task-convert-nis-nsl.html"
     - title: Enregistrer les systèmes de paiement à l'utilisation
       url: "/task-registering.html"
     - title: Arrêter et démarrer un système

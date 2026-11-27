@@ -4,7 +4,7 @@ permalink: task-improve-configurations-cvo.html
 keywords: improve configurations, optimize configurations, implement best practices, well-architected file system, Cloud Volumes ONTAP, Microsoft Azure 
 summary: 'Le tableau de bord bien architecturé analyse les configurations Cloud Volumes ONTAP et fournit des informations et des recommandations pour vous aider à atteindre l"excellence opérationnelle.' 
 ---
-= Améliorez les configurations Cloud Volumes ONTAP dans Azure à l'aide de Workload Factory
+= Améliorez les configurations de Cloud Volumes ONTAP dans Azure avec Workload Factory
 :allow-uri-read: 
 :icons: font
 :imagesdir: ./media/

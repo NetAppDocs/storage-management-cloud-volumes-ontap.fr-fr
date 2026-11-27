@@ -4,7 +4,7 @@ permalink: concept-flash-cache.html
 keywords: cloud volumes ontap, flash cache, read-intensive, read, random, databases, email, file services, compression, performance, nvme 
 summary: Certaines configurations Cloud Volumes ONTAP incluent un stockage NVMe local, que Cloud Volumes ONTAP utilise comme cache Flash pour de meilleures performances. 
 ---
-= Flash Cache et Cloud Volumes ONTAP
+= Découvrez Flash Cache dans Cloud Volumes ONTAP
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
