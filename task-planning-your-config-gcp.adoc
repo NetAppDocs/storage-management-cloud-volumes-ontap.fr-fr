@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-planning-your-config-gcp.html 
-keywords: license, disk, ebs, storage, size, write speed, volume usage, capacity, limit, configurations, virtual machine, vm, regions, supported disks, disk types, use profile, thin provisioning, deduplication, compression, shared instance, dedicated instance, write speed, high write speed, normal write speed, network information, worksheet, limit, limits, storage limits, volume limit, aggregate limit, maximum volume size, maximum aggregate size, supported machine types, supported virtual machines, supported vms, supported instances 
-summary: Lorsque vous déployez Cloud Volumes ONTAP, vous pouvez choisir un système préconfiguré qui correspond à vos exigences de charge de travail ou créer votre propre configuration.  Si vous choisissez votre propre configuration, vous devez comprendre les options qui s’offrent à vous. 
+keywords: license, disk, storage, size, write speed, volume usage, capacity, limit, configurations, virtual machine, vm, regions, supported disks, disk types, use profile, thin provisioning, deduplication, compression, shared instance, dedicated instance, high write speed, normal write speed, network information, worksheet, limits, storage limits, volume limit, aggregate limit, maximum volume size, maximum aggregate size, supported machine types, supported virtual machines, supported vms, supported instances, assured workloads, data boundary 
+summary: 'Planifiez votre configuration de Cloud Volumes ONTAP dans Google Cloud en choisissant une licence, une région, un type de machine, un type et une taille de disque, une vitesse d"écriture et un profil d"utilisation du volume.' 
 ---
 = Planifiez votre configuration Cloud Volumes ONTAP dans Google Cloud
 :hardbreaks:
@@ -35,6 +35,9 @@ Plusieurs options de licence sont disponibles pour Cloud Volumes ONTAP. Chaque o
 Cloud Volumes ONTAP est pris en charge dans la plupart des régions Google Cloud. https://www.netapp.com/cloud-volumes-ontap/supported-regions/["Afficher la liste complète des régions prises en charge"^].
 
 
+NOTE: Si vous utilisez une limite de données Google Cloud, des limitations régionales supplémentaires s'appliquent. Pour plus d'informations, consultez link:task-data-boundary-gcp.html["Configurer Cloud Volumes ONTAP avec un périmètre de données Google Cloud"].
+
+
 
 [[choose-a-supported-machine-type]]
 == Choisissez un type de machine pris en charge
@@ -48,7 +51,7 @@ link:reference-configs-gcp.html["Configurations prises en charge pour Cloud Volu
 [[understand-storage-limits]]
 == Comprendre les limites de stockage
 
-La limite de capacité brute d’un système Cloud Volumes ONTAP est liée à la licence.  Des limites supplémentaires ont un impact sur la taille des agrégats et des volumes.  Vous devez être conscient de ces limites lorsque vous planifiez votre configuration.
+La limite de capacité brute d’un système Cloud Volumes ONTAP est liée à la licence. Des limites supplémentaires affectent la taille des agrégats et des volumes. Tenez compte de ces limites lorsque vous planifiez votre configuration.
 
 https://docs.netapp.com/us-en/cloud-volumes-ontap-relnotes/reference-limits-gcp.html["Limites de stockage pour Cloud Volumes ONTAP dans Google Cloud"^]
 
@@ -57,12 +60,12 @@ https://docs.netapp.com/us-en/cloud-volumes-ontap-relnotes/reference-limits-gcp.
 [[size-your-system-in-google-cloud]]
 == Dimensionnez votre système dans Google Cloud
 
-Le dimensionnement de votre système Cloud Volumes ONTAP peut vous aider à répondre aux exigences de performances et de capacité.  Vous devez tenir compte de quelques points clés lors du choix d’un type de machine, d’un type de disque et d’une taille de disque :
+Le dimensionnement de votre système Cloud Volumes ONTAP vous permet de répondre à vos exigences en matière de performances et de capacité. Lors du choix du type de machine, du type de disque et de sa taille, tenez compte des points suivants :
 
-Type de machine:: Consultez la link:reference-configs-gcp.html["types de machines pris en charge"]liste des types de machines pris en charge, puis examinez les détails fournis par Google pour chaque type de machine. Adaptez les exigences de votre workload au nombre de vCPU et à la mémoire du type de machine. Notez que chaque cœur de processeur améliore les performances réseau.
+Type de machine:: Consultez la link:reference-configs-gcp.html["types de machines pris en charge"]liste des types de machines prises en charge, puis examinez les détails fournis par Google pour chaque type de machine pris en charge. Faites correspondre les exigences de votre workload au nombre de vCPU et à la mémoire du type de machine. Notez que chaque cœur de processeur améliore les performances réseau.
 +
 --
-Consultez https://cloud.google.com/compute/docs/machine-types["Documentation Google : guide des ressources et de comparaison des familles de machines"^] pour plus de détails
+Consultez  https://cloud.google.com/compute/docs/machine-types["Documentation Google : guide des ressources et de comparaison des familles de machines"^] pour plus de détails.
 
 --
 Types de disques:: Lorsque vous créez des volumes pour Cloud Volumes ONTAP, vous devez choisir le stockage cloud sous-jacent que Cloud Volumes ONTAP utilise pour un disque.  Le type de disque peut être l’un des suivants :
@@ -70,14 +73,14 @@ Types de disques:: Lorsque vous créez des volumes pour Cloud Volumes ONTAP, vou
 --
 * _Disques persistants SSD zonaux_ : les disques persistants SSD sont idéaux pour les charges de travail qui nécessitent des taux élevés d'IOPS aléatoires.
 * _Disques persistants équilibrés par zone_ : ces SSD équilibrent les performances et les coûts en fournissant des IOPS par Go inférieurs.
-* _Disques persistants standard zonaux_ : Les disques persistants standard sont économiques et peuvent gérer des opérations de lecture/écriture séquentielles.
+* _Disques persistants standard zonaux_ : Les disques persistants standard sont économiques et peuvent gérer les opérations de lecture/écriture séquentielles.
 +
 Pour plus de détails, reportez-vous à la https://cloud.google.com/compute/docs/disks/#pdspecs["Documentation Google Cloud : Disques persistants zonaux (standard et SSD)"^] .
 
 
 
 --
-Taille du disque:: Vous devez choisir une taille de disque initiale lorsque vous déployez un système Cloud Volumes ONTAP .  Après cela, vous pouvez laisser la NetApp Console gérer la capacité d'un système pour vous, mais si vous souhaitez créer vous-même des agrégats, tenez compte des points suivants :
+Taille du disque:: Vous devez choisir une taille de disque initiale lorsque vous déployez un système Cloud Volumes ONTAP. Après cela, vous pouvez laisser la NetApp Console gérer la capacité du système pour vous, mais si vous souhaitez créer vous-même des agrégats, tenez compte des points suivants :
 +
 --
 * Tous les disques d’un agrégat doivent avoir la même taille.
@@ -101,12 +104,12 @@ Pour plus de détails, reportez-vous aux éléments suivants :
 [[view-default-system-disks]]
 == Afficher les disques système par défaut
 
-En plus du stockage des données utilisateur, la console achète également du stockage cloud pour les données système Cloud Volumes ONTAP (données de démarrage, données racine, données principales et NVRAM).  À des fins de planification, il peut être utile de vérifier ces détails avant de déployer Cloud Volumes ONTAP.
+Outre le stockage des données utilisateur, la Console achète également du stockage cloud pour les données système de Cloud Volumes ONTAP (données de démarrage, données racine, données principales et NVRAM). Pour vous aider dans votre planification, consultez ces informations avant de déployer Cloud Volumes ONTAP.
 
 * link:reference-configs-gcp.html#google-cloud-single-node["Afficher les disques par défaut pour les données système Cloud Volumes ONTAP dans Google Cloud"].
 * https://docs.cloud.google.com/docs/quotas/overview["Documentation Google Cloud : Présentation des quotas cloud"^]
 +
-Google Cloud Compute Engine applique des quotas sur l'utilisation des ressources. Vous devez donc vous assurer que vous n'avez pas atteint votre limite avant de déployer Cloud Volumes ONTAP.
+Google Cloud Compute Engine applique des quotas sur l'utilisation des ressources ; vous devez donc vous assurer de ne pas avoir atteint votre limite avant de déployer Cloud Volumes ONTAP.
 
 
 
@@ -206,7 +209,7 @@ Lorsque vous déployez Cloud Volumes ONTAP dans Google Cloud, vous devez spécif
 [[choose-a-write-speed]]
 == Choisissez une vitesse d'écriture
 
-La console vous permet de choisir un paramètre de vitesse d'écriture pour Cloud Volumes ONTAP, à l'exception des paires haute disponibilité (HA) dans Google Cloud.  Avant de choisir une vitesse d’écriture, vous devez comprendre les différences entre les paramètres normaux et élevés, ainsi que les risques et les recommandations lors de l’utilisation d’une vitesse d’écriture élevée. link:concept-write-speed.html["En savoir plus sur la vitesse d'écriture"] .
+La Console vous permet de choisir un paramètre de vitesse d'écriture pour Cloud Volumes ONTAP, sauf pour les paires haute disponibilité (HA) dans Google Cloud. Avant de choisir une vitesse d'écriture, prenez connaissance des différences entre les paramètres normal et élevé, ainsi que des risques et recommandations liés à une vitesse d'écriture élevée. link:concept-write-speed.html["En savoir plus sur la vitesse d'écriture"].
 
 
 

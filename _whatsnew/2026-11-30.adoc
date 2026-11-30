@@ -1,0 +1,16 @@
+= Prise en charge du périmètre de données Google Cloud
+:allow-uri-read: 
+
+
+
+
+[[support-for-google-cloud-data-boundary]]
+=== Prise en charge du périmètre de données Google Cloud
+
+Vous pouvez désormais déployer Cloud Volumes ONTAP dans des projets Google Cloud régis par un package de contrôle Assured Workloads. Les workloads Cloud Volumes ONTAP fonctionnent alors avec les mêmes contrôles de résidence des données et d'accès que ceux que votre organisation applique à ses autres workloads Google Cloud.
+
+Cloud Volumes ONTAP prend actuellement en charge le package de contrôle EU Data Boundary.
+
+La prise en charge des limites de données n'entraîne aucun nouveau coût de licence ou de fonctionnalité pour Cloud Volumes ONTAP. Votre licence Cloud Volumes ONTAP et les frais d'infrastructure Google Cloud continuent de s'appliquer. Google gère séparément les conditions de licence et de support d'Assured Workloads.
+
+Pour plus d'informations, consultez link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-data-boundary-gcp.html["Configurer Cloud Volumes ONTAP avec un périmètre de données Google Cloud"^].

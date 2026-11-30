@@ -479,7 +479,14 @@ Consultez ce tableau pour comprendre la variante de machine virtuelle et le nomb
 
 Pour la prise en charge des régions Google Cloud, voir https://www.netapp.com/cloud-volumes-ontap/supported-regions/["Cloud Volumes Régions mondiales"^].
 
-.Liens connexes
+
+NOTE: Si vous utilisez une frontière de données pour répondre aux exigences de résidence des données, des limitations régionales supplémentaires s'appliquent. Pour plus d'informations, consultez link:task-data-boundary-gcp.html["Configurer Cloud Volumes ONTAP avec un périmètre de données Google Cloud"].
+
+
+
+[[more-information]]
+== Plus d'informations
+
 * https://cloud.google.com/compute/docs/disks/["Documentation Google Cloud : Options de stockage"^]
 * https://cloud.google.com/compute/docs/general-purpose-machines#n1_machines["Documentation Google Cloud : Types de machines à usage général de la série N1"^]
 * https://cloud.google.com/compute/docs/general-purpose-machines#n2_series["Documentation Google Cloud : Types de machines à usage général de la série N2"^]
