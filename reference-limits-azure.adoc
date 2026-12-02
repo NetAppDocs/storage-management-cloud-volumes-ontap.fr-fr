@@ -100,7 +100,7 @@ Les limites n'incluent pas le disque racine, le disque principal et la VNVRAM.
 * Vous pouvez voir la capacité maximale du système lorsque vous utilisez uniquement des disques et lorsque vous utilisez des disques et une hiérarchisation des données froides vers le stockage objet.
 * Les systèmes à nœud unique et les systèmes de paire haute disponibilité utilisant des disques gérés ont une capacité maximale de 32 Tio par disque. Le nombre de disques pris en charge varie selon la taille de la machine virtuelle.
 * Les systèmes de paire haute disponibilité utilisant des blobs de pages ont une limite maximale de 8 Tio par blob de pages. Le nombre de disques pris en charge varie selon la taille de la machine virtuelle.
-* La limite de 896 TiB basée sur le disque indiquée pour les systèmes à nœud unique avec certaines tailles de VM est la limite _testée_.
+* La limite sur disque de 896 Tio indiquée pour les systèmes à nœud unique et HA pour des tailles de VM spécifiques est la limite _testée_.
 
 
 
@@ -119,7 +119,7 @@ NOTE: Pour connaître les limites maximales de capacité système et de capacit�
 
 [cols="14,20,31"]
 |===
-| taille de la machine virtuelle | Nombre maximal de disques de données par nœud | Capacité maximale du système avec les disques seuls 
+| taille de la machine virtuelle | Nombre maximal de disques de données pris en charge par nœud | Capacité maximale du système avec uniquement des disques 
 
 
 | DS4_v2 | 29 | 896 Tio 
@@ -167,6 +167,21 @@ NOTE: Pour connaître les limites maximales de capacité système et de capacit�
 | E80ids_v4 | 61 | 896 Tio 
 
 
+| E8bds_v5 | 13 | 416 Tio 
+
+
+| E16bds_v5 | 28 | 896 Tio 
+
+
+| E32bds_v5 | 28 | 896 Tio 
+
+
+| E48bds_v5 | 28 | 896 Tio 
+
+
+| E64bds_v5 | 28 | 896 Tio 
+
+
 | E4ds_v5 | 5 | 160 Tio 
 
 
@@ -185,7 +200,179 @@ NOTE: Pour connaître les limites maximales de capacité système et de capacit�
 | E64ds_v5 | 29 | 896 Tio 
 
 
+| E104ids_v5 | 61 | 896 Tio 
+
+
+| E4ds_v6 | 9 | 288 Tio 
+
+
+| E20ds_v6 | 45 | 896 Tio 
+
+
+| E32ds_v6 | 61 | 896 Tio 
+
+
+| E48ds_v6 | 61 | 896 Tio 
+
+
+| E64ds_v6 | 61 | 896 Tio 
+
+
 | L8s_v3 | 12 | 384 Tio 
+
+
+| L16s_v3 | 28 | 896 Tio 
+
+
+| L32s_v3 | 28 | 896 Tio 
+
+
+| L48s_v3 | 28 | 896 Tio 
+
+
+| L64s_v3 | 28 | 896 Tio 
+|===
+
+
+==== Paires haute disponibilité dans une seule zone de disponibilité avec disques gérés partagés
+
+[cols="14,20,31"]
+|===
+| taille de la machine virtuelle | Nombre maximal de disques de données pris en charge pour une paire haute disponibilité | Capacité maximale du système avec les seuls disques 
+
+
+| E8ds_v4 | 12 | 384 Tio 
+
+
+| E32ds_v4 | 28 | 896 Tio 
+
+
+| E48ds_v4 | 28 | 896 Tio 
+
+
+| E80ids_v4 | 28 | 896 Tio 
+
+
+| E8bds_v5 | 12 | 384 Tio 
+
+
+| E16bds_v5 | 28 | 896 Tio 
+
+
+| E32bds_v5 | 28 | 896 Tio 
+
+
+| E48bds_v5 | 28 | 896 Tio 
+
+
+| E64bds_v5 | 28 | 896 Tio 
+
+
+| E8ds_v5 | 12 | 384 Tio 
+
+
+| E20ds_v5 | 28 | 896 Tio 
+
+
+| E32ds_v5 | 28 | 896 Tio 
+
+
+| E48ds_v5 | 28 | 896 Tio 
+
+
+| E64ds_v5 | 28 | 896 Tio 
+
+
+| E104ids_v5 | 61 | 896 Tio 
+
+
+| E20ds_v6 | 45 | 896 Tio 
+
+
+| E32ds_v6 | 61 | 896 Tio 
+
+
+| E48ds_v6 | 61 | 896 Tio 
+
+
+| E64ds_v6 | 61 | 896 Tio 
+
+
+| L16s_v3 | 28 | 896 Tio 
+
+
+| L32s_v3 | 28 | 896 Tio 
+
+
+| L48s_v3 | 28 | 896 Tio 
+
+
+| L64s_v3 | 28 | 896 Tio 
+|===
+
+
+==== Paires haute disponibilité dans plusieurs zones de disponibilité avec disques gérés partagés
+
+[cols="14,20,31"]
+|===
+| taille de la machine virtuelle | Nombre maximal de disques de données pris en charge pour une paire haute disponibilité | Capacité maximale du système avec les seuls disques 
+
+
+| E8bds_v5 | 12 | 384 Tio 
+
+
+| E16bds_v5 | 28 | 896 Tio 
+
+
+| E32bds_v5 | 28 | 896 Tio 
+
+
+| E48bds_v5 | 28 | 896 Tio 
+
+
+| E64bds_v5 | 28 | 896 Tio 
+
+
+| E8ds_v4 | 12 | 384 Tio 
+
+
+| E32ds_v4 | 28 | 896 Tio 
+
+
+| E48ds_v4 | 28 | 896 Tio 
+
+
+| E80ids_v4 | 28 | 896 Tio 
+
+
+| E8ds_v5 | 12 | 384 Tio 
+
+
+| E20ds_v5 | 28 | 896 Tio 
+
+
+| E32ds_v5 | 28 | 896 Tio 
+
+
+| E48ds_v5 | 28 | 896 Tio 
+
+
+| E64ds_v5 | 28 | 896 Tio 
+
+
+| E104ids_v5 | 61 | 896 Tio 
+
+
+| E20ds_v6 | 45 | 896 Tio 
+
+
+| E32ds_v6 | 61 | 896 Tio 
+
+
+| E48ds_v6 | 61 | 896 Tio 
+
+
+| E64ds_v6 | 61 | 896 Tio 
 
 
 | L16s_v3 | 28 | 896 Tio 
@@ -205,7 +392,7 @@ NOTE: Pour connaître les limites maximales de capacité système et de capacit�
 
 [cols="14,20,31"]
 |===
-| taille de la machine virtuelle | Nombre maximal de disques de données pour une paire haute disponibilité | Capacité maximale du système avec les disques seuls 
+| taille de la machine virtuelle | Nombre maximal de disques de données pris en charge pour une paire haute disponibilité | Capacité maximale du système avec les seuls disques 
 
 
 | DS4_v2 | 29 | 232 Tio 
@@ -239,100 +426,21 @@ NOTE: Pour connaître les limites maximales de capacité système et de capacit�
 
 
 | E80ids_v4 | 61 | 488 Tio 
-|===
 
 
-==== Paires haute disponibilité dans une seule zone de disponibilité avec disques gérés partagés
-
-[cols="14,20,31"]
-|===
-| taille de la machine virtuelle | Nombre maximal de disques de données pour une paire haute disponibilité | Capacité maximale du système avec les disques seuls 
+| E8ds_v5 | 13 | 104 Tio 
 
 
-| E8ds_v4 | 12 | 384 Tio 
+| E20ds_v5 | 29 | 232 Tio 
 
 
-| E32ds_v4 | 28 | 896 Tio 
+| E32ds_v5 | 29 | 232 Tio 
 
 
-| E48ds_v4 | 28 | 896 Tio 
+| E48ds_v5 | 29 | 232 Tio 
 
 
-| E80ids_v4 | 28 | 896 Tio 
-
-
-| E8ds_v5 | 12 | 384 Tio 
-
-
-| E20ds_v5 | 28 | 896 Tio 
-
-
-| E32ds_v5 | 28 | 896 Tio 
-
-
-| E48ds_v5 | 28 | 896 Tio 
-
-
-| E64ds_v5 | 28 | 896 Tio 
-
-
-| L16s_v3 | 28 | 896 Tio 
-
-
-| L32s_v3 | 28 | 896 Tio 
-
-
-| L48s_v3 | 28 | 896 Tio 
-
-
-| L64s_v3 | 28 | 896 Tio 
-|===
-
-
-==== Paires haute disponibilité dans plusieurs zones de disponibilité avec disques gérés partagés
-
-[cols="14,20,31"]
-|===
-| taille de la machine virtuelle | Nombre maximal de disques de données pour une paire haute disponibilité | Capacité maximale du système avec les disques seuls 
-
-
-| E8ds_v4 | 12 | 384 Tio 
-
-
-| E32ds_v4 | 28 | 896 Tio 
-
-
-| E48ds_v4 | 28 | 896 Tio 
-
-
-| E80ids_v4 | 28 | 896 Tio 
-
-
-| E8ds_v5 | 12 | 384 Tio 
-
-
-| E20ds_v5 | 28 | 896 Tio 
-
-
-| E32ds_v5 | 28 | 896 Tio 
-
-
-| E48ds_v5 | 28 | 896 Tio 
-
-
-| E64ds_v5 | 28 | 896 Tio 
-
-
-| L16s_v3 | 28 | 896 Tio 
-
-
-| L32s_v3 | 28 | 896 Tio 
-
-
-| L48s_v3 | 28 | 896 Tio 
-
-
-| L64s_v3 | 28 | 896 Tio 
+| E64ds_v5 | 29 | 232 Tio 
 |===
 
 
@@ -354,7 +462,7 @@ Le nœud unique dispose de deux options de licence basées sur le nœud : PAYGO 
 ====
 [cols="14,20,31,33"]
 |===
-| taille de la machine virtuelle | Nombre maximal de disques de données par nœud | Capacité maximale du système avec les disques seuls | Capacité maximale du système avec disques et hiérarchisation des données 
+| taille de la machine virtuelle | Nombre maximal de disques de données pris en charge par nœud | Capacité maximale du système avec les seuls disques | Capacité maximale du système avec disques et hiérarchisation des données 
 
 
 | DS5_v2 | 61 | 368 Tio | 368 Tio 
@@ -401,7 +509,7 @@ Le nœud unique dispose de deux options de licence basées sur le nœud : PAYGO 
 ====
 [cols="10,18,18,18,18,18"]
 |===
-| taille de la machine virtuelle | Nombre maximal de disques de données par nœud 2+| Capacité maximale du système avec une seule licence 2+| Capacité maximale du système avec plusieurs licences 
+| taille de la machine virtuelle | Nombre maximal de disques de données pris en charge par nœud 2+| Capacité maximale du système avec une seule licence 2+| Capacité maximale du système avec plusieurs licences 
 
 
 2+|  | *Disques seuls* | *Disques + hiérarchisation des données* | *Disques seuls* | *Disques + hiérarchisation des données* 
@@ -484,7 +592,7 @@ Les paires haute disponibilité disposent de deux types de configuration : blob
 ====
 [cols="14,20,31,33"]
 |===
-| taille de la machine virtuelle | Nombre maximal de disques de données pour une paire haute disponibilité | Capacité maximale du système avec les disques seuls | Capacité maximale du système avec disques et hiérarchisation des données 
+| taille de la machine virtuelle | Nombre maximal de disques de données pris en charge pour une paire haute disponibilité | Capacité maximale du système avec les seuls disques | Capacité maximale du système avec disques et hiérarchisation des données 
 
 
 | DS5_v2 | 61 | 368 Tio | 368 Tio 
@@ -516,7 +624,7 @@ Les paires haute disponibilité disposent de deux types de configuration : blob
 ====
 [cols="14,20,31,33"]
 |===
-| taille de la machine virtuelle | Nombre maximal de disques de données pour une paire haute disponibilité | Capacité maximale du système avec les disques seuls | Capacité maximale du système avec disques et hiérarchisation des données 
+| taille de la machine virtuelle | Nombre maximal de disques de données pris en charge pour une paire haute disponibilité | Capacité maximale du système avec les seuls disques | Capacité maximale du système avec disques et hiérarchisation des données 
 
 
 | E32ds_v4 | 28 | 368 Tio | 368 Tio 
@@ -545,7 +653,7 @@ Les paires haute disponibilité disposent de deux types de configuration : blob
 ====
 [cols="10,18,18,18,18,18"]
 |===
-| taille de la machine virtuelle | Nombre maximal de disques de données pour une paire haute disponibilité 2+| Capacité maximale du système avec une seule licence 2+| Capacité maximale du système avec plusieurs licences 
+| taille de la machine virtuelle | Nombre maximal de disques de données pris en charge pour une paire haute disponibilité 2+| Capacité maximale du système avec une seule licence 2+| Capacité maximale du système avec plusieurs licences 
 
 
 2+|  | *Disques seuls* | *Disques + hiérarchisation des données* | *Disques seuls* | *Disques + hiérarchisation des données* 
@@ -589,7 +697,7 @@ Les paires haute disponibilité disposent de deux types de configuration : blob
 ====
 [cols="10,18,18,18,18,18"]
 |===
-| taille de la machine virtuelle | Nombre maximal de disques de données pour une paire haute disponibilité 2+| Capacité maximale du système avec une seule licence 2+| Capacité maximale du système avec plusieurs licences 
+| taille de la machine virtuelle | Nombre maximal de disques de données pris en charge pour une paire haute disponibilité 2+| Capacité maximale du système avec une seule licence 2+| Capacité maximale du système avec plusieurs licences 
 
 
 2+|  | *Disques seuls* | *Disques + hiérarchisation des données* | *Disques seuls* | *Disques + hiérarchisation des données* 

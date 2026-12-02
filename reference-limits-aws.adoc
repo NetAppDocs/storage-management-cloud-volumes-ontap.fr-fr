@@ -133,7 +133,7 @@ NOTE: Pour connaître les limites maximales de capacité du système et de capac
 |===
 
 
-| Instance | Nombre maximal de disques par nœud | Capacité maximale du système avec les disques seuls 
+| Instance | Nombre maximal de disques pris en charge par nœud | Capacité maximale du système avec les seuls disques 
 
 
 | instances c5, m5 et r5 | 21 | 336 Tio 
@@ -156,7 +156,7 @@ NOTE: Pour connaître les limites maximales de capacité du système et de capac
 |===
 
 
-| Instance | Nombre maximal de disques par nœud | Capacité maximale du système avec les disques seuls 
+| Instance | Nombre maximal de disques pris en charge par nœud | Capacité maximale du système avec les seuls disques 
 
 
 | instances c5, m5 et r5 | 18 | 288 Tio 
@@ -188,7 +188,7 @@ Les régions AWS Secret Cloud et Top Secret Cloud prennent en charge l'achat de 
 
 [cols="18,18,32,32"]
 |===
-| Instance | Nombre maximal de disques par nœud | Capacité maximale du système avec les disques seuls | Capacité maximale du système avec disques et hiérarchisation des données 
+| Instance | Nombre maximal de disques pris en charge par nœud | Capacité maximale du système avec les seuls disques | Capacité maximale du système avec disques et hiérarchisation des données 
 
 
 | instances c5, m5 et r5 | 21 ^1^ | 336 Tio | 368 Tio 
@@ -210,7 +210,7 @@ Les régions AWS Secret Cloud et Top Secret Cloud prennent en charge l'achat de 
 
 [cols="18,18,16,16,16,16"]
 |===
-| Instance | Nombre maximal de disques par nœud 2+| Capacité maximale du système avec une seule licence 2+| Capacité maximale du système avec plusieurs licences 
+| Instance | Nombre maximal de disques pris en charge par nœud 2+| Capacité maximale du système avec une seule licence 2+| Capacité maximale du système avec plusieurs licences 
 
 
 2+|  | *Disques seuls* | *Disques + hiérarchisation des données* | *Disques seuls* | *Disques + hiérarchisation des données* 
@@ -235,7 +235,7 @@ Les régions AWS Secret Cloud et Top Secret Cloud prennent en charge l'achat de 
 
 [cols="18,18,32,32"]
 |===
-| Instance | Nombre maximal de disques par nœud | Capacité maximale du système avec les disques seuls | Capacité maximale du système avec disques et hiérarchisation des données 
+| Instance | Nombre maximal de disques pris en charge par nœud | Capacité maximale du système avec les seuls disques | Capacité maximale du système avec disques et hiérarchisation des données 
 
 
 | instances c5, m5 et r5 | 18 ^1^ | 288 Tio | 368 Tio 
@@ -257,7 +257,7 @@ Les régions AWS Secret Cloud et Top Secret Cloud prennent en charge l'achat de 
 
 [cols="18,18,16,16,16,16"]
 |===
-| Instance | Nombre maximal de disques par nœud 2+| Capacité maximale du système avec une seule licence 2+| Capacité maximale du système avec plusieurs licences 
+| Instance | Nombre maximal de disques pris en charge par nœud 2+| Capacité maximale du système avec une seule licence 2+| Capacité maximale du système avec plusieurs licences 
 
 
 2+|  | *Disques seuls* | *Disques + hiérarchisation des données* | *Disques seuls* | *Disques + hiérarchisation des données* 
@@ -332,7 +332,7 @@ Les instances répertoriées ci-dessous concernent les familles d'instances c5, 
 
 [cols="6*"]
 |===
-| Configuration | Type d'instance | Nombre maximal d'adresses IP privées par interface | Adresses IP restantes après le déploiement ^1^ | Nombre maximal de machines virtuelles de stockage sans LIF de gestion ^2,3^ | Nombre maximal de machines virtuelles de stockage avec une LIF de gestion ^2,3^ 
+| Configuration | Type d'instance | Nombre maximal d'adresses IP privées par interface | Nombre d'adresses IP restantes après le déploiement ^1^ | Nombre maximal de machines virtuelles de stockage sans LIF de gestion ^2,3^ | Nombre maximal de machines virtuelles de stockage avec une LIF de gestion ^2,3^ 
 
 
 .9+| *Nœud unique* | *.xlarge | 15 | 9 | 10 | 5 
