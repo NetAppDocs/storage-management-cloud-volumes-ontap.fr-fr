@@ -1576,10 +1576,10 @@ https://docs.netapp.com/us-en/cloud-volumes-ontap-9141-relnotes/["Découvrez les
 
 
 
-[[support-for-edv5-series-vms-in-azure]]
-=== Prise en charge des machines virtuelles de la série Edv5 dans Azure
+[[support-for-edsv5-series-vms-in-azure]]
+=== Prise en charge des machines virtuelles de la série Edsv5 dans Azure
 
-Cloud Volumes ONTAP prend désormais en charge les machines virtuelles de la série Edv5 suivantes à partir de la version 9.14.1.
+Cloud Volumes ONTAP prend désormais en charge les machines virtuelles de la série Edsv5 suivantes à partir de la version 9.14.1.
 
 * E4ds_v5
 * E8ds_v5

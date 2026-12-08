@@ -4136,8 +4136,6 @@
   <block id="cf8f238c2116738b5ed3bacdbd527d14" category="section-title">Cloud Volumes ONTAP 9.14.1 GA</block>
   <block id="fc0f9e3eef3a6eff3efe2fe7cf358466" category="paragraph">BlueXP peut désormais déployer et gérer la version de disponibilité générale de Cloud Volumes ONTAP 9.14.1 dans AWS, Azure et Google Cloud.</block>
   <block id="60312cd5568ee3c0f5f813da72552193" category="paragraph"><block ref="171679ac61de97fa7c70db7bcf8d4dc9" category="inline-link-rx"></block> .</block>
-  <block id="4b2d018110adbf4819b09a7a28283445" category="section-title">Prise en charge des machines virtuelles de la série Edv5 dans Azure</block>
-  <block id="d94bc26a7eea05003dc921a469161911" category="paragraph">Cloud Volumes ONTAP prend désormais en charge les machines virtuelles de la série Edv5 suivantes à partir de la version 9.14.1.</block>
   <block id="0ce1565dc58071deb098bde3e5a6a4b6" category="list-text">E4ds_v5</block>
   <block id="625fbc51242c48d9e17a8b8b2fe6e5c7" category="list-text">E8ds_v5</block>
   <block id="d6f19e3dc85d5a64809ab696a35a54ab" category="list-text">E20s_v5</block>
@@ -8475,4 +8473,6 @@
   <block id="ae46a22d035edfa7b7a49e0f19c658b4" category="cell">E48ds_v6</block>
   <block id="c350c88b9c120f7f1550a8b76637ceab" category="cell">E64ds_v6</block>
   <block id="e5b886692c1530e384011352b5fa4aef" category="cell">Nombre maximal de disques de données pris en charge pour une paire haute disponibilité</block>
+  <block id="80630f9a34e70648d20c159618dc76a2" category="section-title">Prise en charge des machines virtuelles de la série Edsv5 dans Azure</block>
+  <block id="f6e9da0dfc2253e357c926b47bfff625" category="paragraph">Cloud Volumes ONTAP prend désormais en charge les machines virtuelles de la série Edsv5 suivantes à partir de la version 9.14.1.</block>
 </blocks>
