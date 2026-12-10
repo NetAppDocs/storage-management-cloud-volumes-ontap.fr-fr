@@ -40,13 +40,23 @@ Les systèmes Cloud Volumes ONTAP utilisant Infrastructure Manager stockent les 
 * Vérifiez que les API Google Cloud sont activées, y compris l'API Google Cloud Quotas. Consultez https://docs.netapp.com/us-en/console-setup-admin/task-install-agent-google-gcloud.html#step-5-enable-google-cloud-apis["Activer les API Google Cloud"^] la documentation.
 * Vérifiez que le compte de service de l’agent Console NetApp dispose de toutes les autorisations requises. Reportez-vous à https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-gcp.html#service-account-permissions["Autorisations Google Cloud pour l'agent de la console"^].
 * Si le Console agent et Cloud Volumes ONTAP se trouvent dans des projets différents, vérifiez que le compte de service du Console agent dispose de toutes les autorisations requises dans le projet Cloud Volumes ONTAP. Découvrez comment accorder des autorisations au compte de service du Console agent pour accéder à d’autres projets dans https://docs.netapp.com/us-en/console-setup-admin/task-install-agent-google-console-gcloud.html#console-permissions-google["Créez un compte de service Google Cloud à utiliser avec l'agent"^].
-* Avant de commencer la conversion, nous vous recommandons de prendre un instantané des disques racine et de démarrage du système Cloud Volumes ONTAP.
+* Si le compte de service de l’agent Console ne dispose pas des autorisations nécessaires et que vous lancez la conversion, le déploiement reste en place et l’outil ne le marque pas comme réussi.
++
+Les VM, les disques et les équilibreurs de charge de Cloud Volumes ONTAP continuent de fonctionner, et le déploiement Deployment Manager reste inchangé. Corrigez les autorisations du compte de service, <<rollback,annuler la conversion>>, puis relancez la conversion. Si l’outil s’interrompt lors de la vérification des autorisations, avant de créer le déploiement Infrastructure Manager, il ne reste rien.
+
+* La machine virtuelle qui exécute l'outil n'a pas besoin d'être dans le projet Cloud Volumes ONTAP. Vous pouvez créer la machine virtuelle dans le projet de l'agent Console. Son compte de service doit disposer des autorisations requises dans le projet de l'agent Console. Pour un déploiement inter-projets, ce compte de service doit également disposer des autorisations inter-projets dans le projet Cloud Volumes ONTAP.
+* Vous pouvez utiliser une seule machine virtuelle de conversion pour convertir des systèmes Cloud Volumes ONTAP dans plusieurs projets. Utilisez la même machine virtuelle pour chaque système et exécutez l'outil une fois par système. Le compte de service sur cette machine virtuelle doit disposer des autorisations requises dans chaque projet que vous convertissez. Pour un système qui ne se trouve pas dans le projet de l'agent Console, spécifiez `--console-agent-project-id``. Utilisez cette même machine virtuelle si vous annulez ultérieurement une conversion.
+* Avant de commencer la conversion, prenez un instantané des disques racine et de démarrage du système Cloud Volumes ONTAP.
 +
 .Pour les déploiements en mode privé ou en mode protégé, assurez-vous de respecter les prérequis supplémentaires suivants :
 [%collapsible]
 ====
 ** Assurez-vous de disposer de la dernière version de l'agent Console. Téléchargez le programme d'installation du produit depuis le site de support NetApp puis installez manuellement l'agent sur votre hôte afin que l'agent puisse utiliser les API d'Infrastructure Manager.
 ** Si vous exécutez l'outil en mode privé, assurez-vous d'avoir activé l'API Cloud Build en plus des autres API. Consultez https://docs.netapp.com/us-en/console-setup-admin/task-install-agent-google-gcloud.html#step-5-enable-google-cloud-apis["Activer les API Google Cloud"^].
+** Pour un déploiement en mode privé ou un environnement protégé tel qu’un périmètre VPC Service Controls, ajoutez `cloudbuild.workerpools.get` au compte de service qui exécute l’outil. Ces déploiements utilisent un pool de workers privé, et cette autorisation permet à l’outil de lire le pool.
++
+Activez également l’API Cloud Build, terminez la configuration du worker pool et du réseau comme décrit dans la section « Configuration d’Infrastructure Manager en mode privé ou dans des environnements protégés », puis transmettez `--worker-pool`lorsque vous exécutez l’outil. Autorisez les domaines répertoriés ici, y compris `cloudbuild.googleapis.com`, à travers le périmètre.
+
 ** Assurez-vous d'avoir effectué les configurations réseau et créé le pool de nœuds de calcul pour les déploiements en mode privé ou en environnement protégé. Consultez link:reference-networking-gcp.html#infrastructure-manager-configuration-in-private-mode-or-protected-environments["Configuration d'Infrastructure Manager en mode privé ou dans des environnements protégés"].
 
 
@@ -176,7 +186,13 @@ Si vous exécutez l'outil en mode privé ou dans un environnement protégé, ajo
 .Inclure des autorisations supplémentaires pour les déploiements inter-projets (Console agent dans un projet, Cloud Volumes ONTAP dans un autre)
 [%collapsible]
 ====
-Dans le cadre d’un déploiement inter-projets, créez le fichier YAML précédent pour le projet de l’agent Console. Vous devez créer un second fichier YAML avec les autorisations suivantes pour le projet où résident les ressources Cloud Volumes ONTAP :
+Dans le cadre d’un déploiement inter-projets, créez le fichier YAML précédent pour le projet de l’agent Console.
+
+Deployment Manager crée son déploiement avec les informations d'identification du projet dans lequel Cloud Volumes ONTAP est déployé, de sorte que ce déploiement réside toujours dans le projet Cloud Volumes ONTAP.
+
+Infrastructure Manager crée son déploiement avec les informations d'identification du compte de service. Ce compte de service est le compte de service de l'agent Console, de sorte que le déploiement d'Infrastructure Manager réside dans le projet de l'agent Console. Les machines virtuelles et les disques Cloud Volumes ONTAP restent dans le projet Cloud Volumes ONTAP. Transmettez `--console-agent-project-id` lorsque ces deux projets diffèrent.
+
+Vous devez créer un second fichier YAML avec les autorisations suivantes pour le projet où résident les ressources Cloud Volumes ONTAP :
 
 [source, cli]
 ----
@@ -252,6 +268,13 @@ project=PROJECT_ID
 . Extraire le fichier téléchargé : `unzip <downloaded file name>`
 
 
+[NOTE]
+====
+Pour un déploiement en mode privé ou un environnement protégé tel qu'un périmètre VPC Service Controls, ajoutez `cloudbuild.workerpools.get` au compte de service qui exécute l'outil. Ces déploiements utilisent un pool de nœuds de calcul privé, et cette autorisation permet à l'outil de lire le pool.
+
+Activez également l’API Cloud Build, terminez la configuration du worker pool et du réseau comme décrit dans la section « Configuration d’Infrastructure Manager en mode privé ou dans des environnements protégés », puis transmettez `--worker-pool`lorsque vous exécutez l’outil. Autorisez les domaines répertoriés ici, y compris `cloudbuild.googleapis.com`, à travers le périmètre.
+
+====
 [role="tabbed-block"]
 ====
 .Ubuntu
@@ -368,16 +391,26 @@ dmconvert \
 
 
 .Après avoir terminé
-L'outil affiche une liste de tous les systèmes Cloud Volumes ONTAP et les détails des SVM. Lorsqu'il a terminé son exécution, vous pouvez voir l'état de tous les systèmes convertis. Chaque système converti apparaît dans la Google Cloud Console sous Infrastructure Manager au format _<system-name-imdeploy>_. Ce format indique que la NetApp Console utilise désormais les API d'Infrastructure Manager pour gérer ce système Cloud Volumes ONTAP.
+Lorsque la conversion se termine avec succès, l'outil signale la réussite et affiche une liste de tous les systèmes Cloud Volumes ONTAP ainsi que les détails des SVM. Une fois l'exécution terminée, vous pouvez voir les statuts de tous les systèmes convertis. Chaque système converti apparaît dans la Google Cloud Console, sous Infrastructure Manager, dans un format  `<system-name-imdeploy>` dans la même région que le système Cloud Volumes ONTAP. Ce format indique que la NetApp Console utilise désormais les API Infrastructure Manager pour gérer ce système Cloud Volumes ONTAP. Le déploiement est actif, déverrouillé et le libellé  `dmtoim-convert` est défini sur  `successful`.
 
 
 CAUTION: Après la conversion, ne supprimez pas l'objet de déploiement de Deployment Manager dans Google Cloud Console. Cet objet de déploiement contient des informations dont vous pourriez avoir besoin pour restaurer le système converti.
+
+La conversion a échoué si l'une des conditions suivantes se produit :
+
+* l'outil se termine avec une erreur
+* `<system-name>-imdeploy` existe sans l' `dmtoim-convert`étiquette
+* `<system-name>-imdeploy` est verrouillé ou en état d'échec
+
+
+Dans ce cas, le système Cloud Volumes ONTAP est toujours géré par son déploiement Deployment Manager. Vous devez annuler la conversion. Bien qu'il soit possible de supprimer la conversion ayant échoué, cela n'est pas recommandé, car la suppression de la conversion n'abandonne pas la stratégie. Au lieu de cela, <<rollback,annuler la conversion>>.
 
 Si vous devez annuler la conversion, vous devez utiliser la même machine virtuelle. Si vous avez converti tous les systèmes et que vous n'avez pas besoin de revenir à Deployment Manager, vous pouvez supprimer la machine virtuelle.
 
 
 
 [[roll-back-the-conversion]]
+[[rollback]]
 == Annuler la conversion
 
 Si vous ne souhaitez pas poursuivre la conversion, vous pouvez revenir à Deployment Manager en suivant ces étapes :
