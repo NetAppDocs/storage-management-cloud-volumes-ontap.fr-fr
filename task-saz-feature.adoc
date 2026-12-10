@@ -14,28 +14,35 @@ summary: 'Activez la fonctionnalité VMOrchestratorZonalMultiFD dans Azure pour 
 
 
 [role="lead"]
-Pour déployer des instances de machine virtuelle Cloud Volumes ONTAP dans des zones de disponibilité uniques avec stockage localement redondant (LRS) sur Azure, activez la fonctionnalité Microsoft `Microsoft.Compute/VMOrchestratorZonalMultiFD` pour vos abonnements. En mode haute disponibilité (HA), cette fonctionnalité vous permet de déployer des nœuds dans des domaines d’erreur distincts au sein de la même zone de disponibilité.
+Pour déployer des instances de machine virtuelle Cloud Volumes ONTAP dans des zones de disponibilité uniques avec stockage localement redondant (LRS) dans Azure, activez la fonctionnalité `Microsoft.Compute/VMOrchestratorZonalMultiFD` pour vos abonnements. En mode haute disponibilité (HA), cette fonctionnalité vous permet de déployer des nœuds dans des domaines de panne distincts au sein d'une même zone de disponibilité.
 
 À moins que vous n'activiez cette fonctionnalité, le déploiement zonal ne se produit pas et le déploiement non zonal LRS précédent devient effectif.
 
 Pour plus d'informations sur le déploiement de machines virtuelles dans une seule zone de disponibilité, veuillez consulter link:concept-ha-azure.html["Paires à haute disponibilité dans Azure"].
 
-Effectuez ces étapes en tant qu'utilisateur avec des privilèges « Propriétaire » :
+
+NOTE: Effectuez cette tâche en tant qu'utilisateur disposant des privilèges "Owner".
 
 .Étapes
-. Accédez à Azure Cloud Shell depuis le portail Azure.  Pour plus d'informations, reportez-vous à la https://learn.microsoft.com/en-us/azure/cloud-shell/get-started/["Documentation Microsoft Azure : Prise en main d'Azure Cloud Shell"^] .
-. Inscrivez-vous au `Microsoft.Compute/VMOrchestratorZonalMultiFD` fonctionnalité en exécutant cette commande :
+. Accédez à Azure Cloud Shell depuis le portail Azure. Pour obtenir des instructions détaillées, consultez la documentation https://learn.microsoft.com/en-us/azure/cloud-shell/get-started/["Documentation Microsoft Azure : Prise en main d'Azure Cloud Shell"^].
+. Pour enregistrer la `Microsoft.Compute/VMOrchestratorZonalMultiFD` fonctionnalité, définissez la portée du compte, puis enregistrez la fonctionnalité:
 +
-[]
-====
-az account set -s _<nom_ou_ID_d'abonnement_Azure>_ az feature register --name VMOrchestratorZonalMultiFD --namespace Microsoft.Compute
-
-====
-. Vérifiez l'état de l'enregistrement en exécutant cette commande, qui renvoie un résultat similaire à cet exemple :
+[source, cli]
+----
+az account set -s _<Azure_subscription_name_or_ID>_
+az feature register --name VMOrchestratorZonalMultiFD --namespace Microsoft.Compute
+----
+. Vérifiez l'état de l'enregistrement à l'aide de la commande `az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute`. Si l'enregistrement a réussi, le résultat sera similaire à cet exemple :
 +
-[]
-====
-az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute { "id": "/subscriptions/_<ID>_/providers/Microsoft.Features/providers/Microsoft.Compute/features/VMOrchestratorZonalMultiFD", "name": "Microsoft.Compute/VMOrchestratorZonalMultiFD", "properties": { "state": "Registered" }, "type": "Microsoft.Features/providers/features" }
-
-====
+[source, cli]
+----
+{
+  "id": "/subscriptions/_<ID>_/providers/Microsoft.Features/providers/Microsoft.Compute/features/VMOrchestratorZonalMultiFD",
+  "name": "Microsoft.Compute/VMOrchestratorZonalMultiFD",
+  "properties": {
+    "state": "Registered"
+  },
+  "type": "Microsoft.Features/providers/features"
+}
+----
 
